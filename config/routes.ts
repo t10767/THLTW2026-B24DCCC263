@@ -1,98 +1,56 @@
-﻿export default [
-	{
-		path: '/user',
-		layout: false,
-		routes: [
-			{
-				path: '/user/login',
-				layout: false,
-				name: 'login',
-				component: './user/Login',
-			},
-			{
-				path: '/user',
-				redirect: '/user/login',
-			},
-		],
-	},
+import component from "@/locales/en-US/component";
 
-	///////////////////////////////////
-	// DEFAULT MENU
-	{
-		path: '/dashboard',
-		name: 'Dashboard',
-		component: './TrangChu',
-		icon: 'HomeOutlined',
-	},
-	{
-		path: '/gioi-thieu',
-		name: 'About',
-		component: './TienIch/GioiThieu',
-		hideInMenu: true,
-	},
-	{
-		path: '/random-user',
-		name: 'RandomUser',
-		component: './RandomUser',
-		icon: 'ArrowsAltOutlined',
-	},
-	{
-		path: '/todo-list',
-		name: 'TodoList',
-		icon: 'OrderedListOutlined',
-		component: './TodoList',
-	},
+export default [
+  {
+    path: '/user',
+    layout: false,
+    routes: [
+      {
+        path: '/user/login',
+        layout: false,
+        name: 'login',
+        component: './user/Login',
+      },
+      {
+        path: '/user',
+        redirect: '/user/login',
+      },
+    ],
+  },
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    component: './Dashboard',
+    icon: 'HomeOutlined',
+  },
+  {
+    path: '/products',
+    name: 'Quản lý Sản phẩm',
+    component: './Products',
+    icon: 'AppstoreOutlined',
+  },
+  {
+    path: '/orders',
+    name: 'Quản lý Đơn hàng',
+    component: './Orders',
+    icon: 'ShoppingCartOutlined',
+  },
+    {
+  path: '/th01/bai1',
+  name: 'TH01 - Bài 1',
+  component: '@/pages/TH01/Bai1',
+},
+{
+  path: '/th01/bai2',
+  name: 'TH01 - Bài 2',
+  component: '@/pages/TH01/Bai2',
+},
+  {
+    path: '/',
+    redirect: '/dashboard',
+  },
+  {
+    component: './exception/404',
+  },
 
-	// DANH MUC HE THONG
-	// {
-	// 	name: 'DanhMuc',
-	// 	path: '/danh-muc',
-	// 	icon: 'copy',
-	// 	routes: [
-	// 		{
-	// 			name: 'ChucVu',
-	// 			path: 'chuc-vu',
-	// 			component: './DanhMuc/ChucVu',
-	// 		},
-	// 	],
-	// },
-
-	{
-		path: '/notification',
-		routes: [
-			{
-				path: './subscribe',
-				exact: true,
-				component: './ThongBao/Subscribe',
-			},
-			{
-				path: './check',
-				exact: true,
-				component: './ThongBao/Check',
-			},
-			{
-				path: './',
-				exact: true,
-				component: './ThongBao/NotifOneSignal',
-			},
-		],
-		layout: false,
-		hideInMenu: true,
-	},
-	{
-		path: '/',
-	},
-	{
-		path: '/403',
-		component: './exception/403/403Page',
-		layout: false,
-	},
-	{
-		path: '/hold-on',
-		component: './exception/DangCapNhat',
-		layout: false,
-	},
-	{
-		component: './exception/404',
-	},
 ];
