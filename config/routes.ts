@@ -45,6 +45,17 @@ export default [
   name: 'TH01 - Bài 2',
   component: '@/pages/TH01/Bai2',
 },
+{
+  path: '/th02/bai1',
+  name: 'TH02 - Bài 1',
+  component: '@/pages/TH02/Bai1',
+},
+{
+  path: '/th02/bai2',
+  name: 'TH02 - Bài 2',
+  component: '@/pages/TH02/Bai2',
+},
+
   {
     path: '/',
     redirect: '/dashboard',
