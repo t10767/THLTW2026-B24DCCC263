@@ -1,67 +1,46 @@
-import component from "@/locales/en-US/component";
-
 export default [
   {
-    path: '/user',
-    layout: false,
+    path: '/',
+    redirect: '/th03',
+  },
+
+  {
+    path: '/th03',
+    name: 'Hair Salon',
+    icon: 'smile',
     routes: [
       {
-        path: '/user/login',
-        layout: false,
-        name: 'login',
-        component: './user/Login',
+        path: '/th03',
+        redirect: '/th03/employees',
+      },
+
+      {
+        path: '/th03/employees',
+        name: 'Employees',
+        component: '@/pages/TH03/HairSalon/Employees/index',
       },
       {
-        path: '/user',
-        redirect: '/user/login',
+        path: '/th03/services',
+        name: 'Services',
+        component: '@/pages/TH03/HairSalon/Services/index',
+      },
+      {
+        path: '/th03/appointments',
+        name: 'Appointments',
+        component: '@/pages/TH03/HairSalon/Appointments/index',
+      },
+      {
+        path: '/th03/reviews',
+        name: 'Reviews',
+        component: '@/pages/TH03/HairSalon/Reviews/index',
+      },
+      {
+        path: '/th03/reports',
+        name: 'Reports',
+        component: '@/pages/TH03/HairSalon/Reports/index',
       },
     ],
   },
-  {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: './Dashboard',
-    icon: 'HomeOutlined',
-  },
-  {
-    path: '/products',
-    name: 'Quản lý Sản phẩm',
-    component: './Products',
-    icon: 'AppstoreOutlined',
-  },
-  {
-    path: '/orders',
-    name: 'Quản lý Đơn hàng',
-    component: './Orders',
-    icon: 'ShoppingCartOutlined',
-  },
-    {
-  path: '/th01/bai1',
-  name: 'TH01 - Bài 1',
-  component: '@/pages/TH01/Bai1',
-},
-{
-  path: '/th01/bai2',
-  name: 'TH01 - Bài 2',
-  component: '@/pages/TH01/Bai2',
-},
-{
-  path: '/th02/bai1',
-  name: 'TH02 - Bài 1',
-  component: '@/pages/TH02/Bai1',
-},
-{
-  path: '/th02/bai2',
-  name: 'TH02 - Bài 2',
-  component: '@/pages/TH02/Bai2',
-},
 
-  {
-    path: '/',
-    redirect: '/dashboard',
-  },
-  {
-    component: './exception/404',
-  },
-
+  
 ];
