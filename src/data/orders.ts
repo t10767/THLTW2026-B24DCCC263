@@ -1,4 +1,3 @@
-import { Product } from './products';
 
 export type OrderStatus = 'Chờ xử lý' | 'Đang giao' | 'Hoàn thành' | 'Đã hủy';
 

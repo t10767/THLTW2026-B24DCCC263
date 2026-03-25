@@ -41,6 +41,50 @@ export default [
       },
     ],
   },
-
-  
+  {
+    path: '/diploma-management',
+    name: 'Quản lý văn bằng',
+    icon: 'fileText',
+    routes: [
+      {
+        path: '/diploma-management',
+        redirect: '/diploma-management/index',
+      },
+      {
+        path: '/diploma-management/index',
+        name: 'Tổng quan',
+        component: '@/pages/DiplomaManagement/index',
+      },
+      {
+        path: '/diploma-management/diploma-book',
+        name: 'Sổ văn bằng',
+        component: '@/pages/DiplomaManagement/DiplomaBookManagement',
+      },
+      {
+        path: '/diploma-management/graduation-decision',
+        name: 'Quyết định tốt nghiệp',
+        component: '@/pages/DiplomaManagement/GraduationDecisionManagement',
+      },
+      {
+        path: '/diploma-management/diploma-field',
+        name: 'Cấu hình biểu mẫu',
+        component: '@/pages/DiplomaManagement/DiplomaFieldManagement',
+      },
+      {
+        path: '/diploma-management/diploma-info',
+        name: 'Thông tin văn bằng',
+        component: '@/pages/DiplomaManagement/DiplomaInfoManagement',
+      },
+      {
+        path: '/diploma-management/search',
+        name: 'Tra cứu văn bằng',
+        component: '@/pages/DiplomaManagement/DiplomaSearch',
+      },
+      {
+        path: '/diploma-management/statistics',
+        name: 'Thống kê tra cứu',
+        component: '@/pages/DiplomaManagement/SearchStatistics',
+      },
+    ],
+  },
 ];
