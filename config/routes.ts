@@ -42,6 +42,12 @@ export default [
     ],
   },
   {
+    path: '/th05',
+    name: 'Quản lý CLB',
+    icon: 'team',
+    component: '@/pages/TH05/ClubManagement/index',
+  },
+  {
     path: '/diploma-management',
     name: 'Quản lý văn bằng',
     icon: 'fileText',
