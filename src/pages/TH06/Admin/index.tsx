@@ -11,7 +11,6 @@ import {
   Space,
   Table,
   Statistic,
-  Upload,
   Select,
   Tag,
   Popconfirm,
@@ -29,27 +28,21 @@ import {
   PlusOutlined,
   DeleteOutlined,
   EditOutlined,
-  PictureOutlined,
-  BarChartOutlined,
 } from '@ant-design/icons';
 import type { Destination, DestinationType } from '@/models/travelplan';
 import { defaultDestinations } from '@/models/travelplan';
 import { getData, setData } from '@/utils/storage';
 import ColumnChart from '@/components/Chart/ColumnChart';
 
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 const { useBreakpoint } = Grid;
 const { TextArea } = Input;
 
-interface DestinationFormData extends Destination {
-  bestMonthsArray?: string[];
-  attractionsArray?: string;
-}
 
 export default function AdminManagement() {
   const screens = useBreakpoint();
   const [destinations, setDestinations] = useState<Destination[]>(() => {
-    const stored = getData<Destination[]>('destinations');
+    const stored = getData('destinations') as Destination[];
     return stored && stored.length > 0 ? stored : defaultDestinations;
   });
 
@@ -218,7 +211,7 @@ export default function AdminManagement() {
           />
           <Popconfirm
             title="Xóa điểm đến?"
-            description="Bạn có chắc chắn muốn xóa điểm đến này?"
+            placement="topRight"
             onConfirm={() => handleDeleteDestination(record.id)}
             okText="Xóa"
             cancelText="Hủy"
@@ -244,34 +237,21 @@ export default function AdminManagement() {
       ? (destinations.reduce((sum, d) => sum + d.rating, 0) / destinations.length).toFixed(2)
       : 0;
 
-    const chartData = Object.entries(typeCount).map(([type, count]) => ({
-      type: getTypeLabel(type as DestinationType),
-      count,
-    }));
+    const chartData = {
+      xAxis: Object.entries(typeCount).map(([type]) => getTypeLabel(type as DestinationType)),
+      yAxis: [Object.entries(typeCount).map(([_, count]) => count)],
+      yLabel: ['Số lượng'],
+    };
 
     return { typeCount, avgRating, chartData };
   }, [destinations]);
 
-  const monthNames: Record<string, string> = {
-    '01': 'Tháng 1',
-    '02': 'Tháng 2',
-    '03': 'Tháng 3',
-    '04': 'Tháng 4',
-    '05': 'Tháng 5',
-    '06': 'Tháng 6',
-    '07': 'Tháng 7',
-    '08': 'Tháng 8',
-    '09': 'Tháng 9',
-    '10': 'Tháng 10',
-    '11': 'Tháng 11',
-    '12': 'Tháng 12',
-  };
 
   return (
     <div style={{ padding: screens.xs ? '12px' : '24px', background: '#f5f5f5', minHeight: '100vh' }}>
       {/* Header */}
       <Title level={2} style={{ marginBottom: '24px' }}>
-        ⚙️ Quản trị ứng dụng
+         Quản trị ứng dụng
       </Title>
 
       <Tabs
@@ -282,7 +262,7 @@ export default function AdminManagement() {
             key: 'destinations',
             label: (
               <span>
-                📍 Quản lý điểm đến ({destinations.length})
+                 Quản lý điểm đến ({destinations.length})
               </span>
             ),
             children: (
@@ -335,7 +315,7 @@ export default function AdminManagement() {
 
                 {/* Destinations Table */}
                 <Card
-                  title="📋 Danh sách điểm đến"
+                  title=" Danh sách điểm đến"
                   style={{ marginBottom: '24px' }}
                 >
                   {destinations.length === 0 ? (
@@ -355,26 +335,26 @@ export default function AdminManagement() {
           },
           {
             key: 'statistics',
-            label: <span>📊 Thống kê</span>,
+            label: <span> Thống kê</span>,
             children: (
               <>
                 {/* Type Distribution */}
                 <Row gutter={[16, 16]} style={{ marginBottom: '24px' }}>
                   <Col xs={24} md={12}>
-                    <Card title="📈 Phân bổ theo loại hình">
-                      {stats.chartData.length === 0 ? (
+                    <Card title=" Phân bổ theo loại hình">
+                      {stats.chartData.xAxis.length === 0 ? (
                         <Empty description="Chưa có dữ liệu" />
                       ) : (
                         <ColumnChart
-                          data={stats.chartData}
-                          xField="type"
-                          yField="count"
+                          xAxis={stats.chartData.xAxis}
+                          yAxis={stats.chartData.yAxis}
+                          yLabel={stats.chartData.yLabel}
                         />
                       )}
                     </Card>
                   </Col>
                   <Col xs={24} md={12}>
-                    <Card title="📊 Chi tiết theo loại hình">
+                    <Card title=" Chi tiết theo loại hình">
                       <List
                         dataSource={Object.entries(stats.typeCount).map(([type, count]) => ({
                           type,

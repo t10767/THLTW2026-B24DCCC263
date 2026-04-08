@@ -1,4 +1,6 @@
-import { request } from '@/utils/axios';
+import axios from '@/utils/axios';
+
+const request = axios;
 import {
   DiplomaBook,
   GraduationDecision,

@@ -12,18 +12,16 @@ import {
   Table,
   Statistic,
   Progress,
-  Tag,
   Alert,
   Empty,
   Grid,
   Typography,
-  Divider,
 } from 'antd';
 import { PlusOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
-import type { BudgetCategory, BudgetSummary } from '@/models/travelplan';
+import type { BudgetCategory } from '@/models/travelplan';
 import { getData, setData } from '@/utils/storage';
 import ColumnChart from '@/components/Chart/ColumnChart';
-import PieChart from '@/components/Chart/PieChart';
+import DonutChart from '@/components/Chart/DonutChart';
 
 const { Title, Text } = Typography;
 const { useBreakpoint } = Grid;
@@ -69,7 +67,7 @@ const defaultCategories: BudgetCategory[] = [
 export default function BudgetManagement() {
   const screens = useBreakpoint();
   const [categories, setCategories] = useState<BudgetCategory[]>(() => {
-    const stored = getData<BudgetCategory[]>('budget_categories');
+    const stored = getData('budget_categories') as BudgetCategory[];
     return stored && stored.length > 0 ? stored : defaultCategories;
   });
 
@@ -138,17 +136,22 @@ export default function BudgetManagement() {
     setCategories(categories.filter((cat) => cat.id !== id));
   };
 
-  const budgetData = categories.map((cat) => ({
-    category: cat.name,
-    dự_tính: cat.estimated,
-    thực_tế: cat.actual,
-  }));
+  const budgetData = {
+    xAxis: categories.map((cat) => cat.name),
+    yAxis: [
+      categories.map((cat) => cat.estimated),
+      categories.map((cat) => cat.actual),
+    ],
+    yLabel: ['Dự tính', 'Thực tế'],
+    colors: ['#1890ff', '#ff4d4f'],
+  };
 
-  const pieData = categories.map((cat) => ({
-    type: cat.name,
-    value: cat.estimated,
-    color: cat.color,
-  }));
+  const pieData = {
+    xAxis: categories.map((cat) => cat.name),
+    yAxis: [categories.map((cat) => cat.estimated)],
+    yLabel: ['Phân bổ'],
+    colors: categories.map((cat) => cat.color),
+  };
 
   const isOverBudget = totalActual > totalEstimated;
   const overspend = isOverBudget ? totalActual - totalEstimated : 0;
@@ -211,7 +214,7 @@ export default function BudgetManagement() {
               percent={pct}
               size="small"
               status={pct > 100 ? 'exception' : 'active'}
-              format={(p) => `${Math.round(p)}%`}
+              format={(p) => `${Math.round(p || 0)}%`}
             />
           </div>
         );
@@ -300,7 +303,7 @@ export default function BudgetManagement() {
       {/* Budget Overview */}
       {isOverBudget && (
         <Alert
-          message={`⚠️ Cảnh báo: Bạn đã vượt quá ngân sách ${overspend.toLocaleString()} đ`}
+          message={` Cảnh báo: Bạn đã vượt quá ngân sách ${overspend.toLocaleString()} đ`}
           type="error"
           style={{ marginBottom: '24px' }}
           showIcon
@@ -311,11 +314,11 @@ export default function BudgetManagement() {
       <Card style={{ marginBottom: '24px' }}>
         <Row gutter={[12, 12]}>
           <Col xs={24} md={12}>
-            <Title level={4}>📊 Tiến độ chi phí</Title>
+            <Title level={4}> Tiến độ chi phí</Title>
             <Progress
               type="circle"
               percent={Math.min(spendingPercentage, 100)}
-              size={200}
+              width={200}
               status={isOverBudget ? 'exception' : 'success'}
               format={(percent) => (
                 <div style={{ textAlign: 'center' }}>
@@ -330,7 +333,7 @@ export default function BudgetManagement() {
             />
           </Col>
           <Col xs={24} md={12}>
-            <Title level={4}>💰 Phân bổ ngân sách dự tính</Title>
+            <Title level={4}> Phân bổ ngân sách dự tính</Title>
             {categories.length === 0 ? (
               <Empty description="Chưa có hạng mục" />
             ) : (
@@ -362,31 +365,32 @@ export default function BudgetManagement() {
         </Row>
       </Card>
 
-      {/* Charts */}
-      <Row gutter={[16, 16]} style={{ marginBottom: '24px' }}>
+        <Row gutter={[16, 16]} style={{ marginBottom: '24px' }}>
         <Col xs={24} lg={12}>
-          <Card title="📈 So sánh dự tính vs thực tế">
+          <Card title=" So sánh dự tính vs thực tế">
             {categories.length === 0 ? (
               <Empty description="Chưa có dữ liệu" />
             ) : (
               <ColumnChart
-                data={budgetData}
-                xField="category"
-                yField={['dự_tính', 'thực_tế']}
-                seriesField="type"
+                xAxis={budgetData.xAxis}
+                yAxis={budgetData.yAxis}
+                yLabel={budgetData.yLabel}
+                colors={budgetData.colors}
               />
             )}
           </Card>
         </Col>
         <Col xs={24} lg={12}>
-          <Card title="🥧 Phân bổ ngân sách dự tính">
+          <Card title=" Phân bổ ngân sách dự tính">
             {categories.length === 0 ? (
               <Empty description="Chưa có dữ liệu" />
             ) : (
-              <PieChart
-                data={pieData}
-                angleField="value"
-                colorField="type"
+              <DonutChart
+                xAxis={pieData.xAxis}
+                yAxis={pieData.yAxis}
+                yLabel={pieData.yLabel}
+                colors={pieData.colors}
+                showTotal={true}
               />
             )}
           </Card>
@@ -395,7 +399,7 @@ export default function BudgetManagement() {
 
       {/* Detailed Table */}
       <Card
-        title="💼 Chi tiết theo hạng mục"
+        title=" Chi tiết theo hạng mục"
         extra={
           <Button
             type="primary"
@@ -421,16 +425,16 @@ export default function BudgetManagement() {
             scroll={{ x: true }}
             summary={() => (
               <Table.Summary.Row style={{ fontWeight: 'bold', fontSize: '14px' }}>
-                <Table.Summary.Cell>Tổng cộng</Table.Summary.Cell>
-                <Table.Summary.Cell>{totalEstimated.toLocaleString()}đ</Table.Summary.Cell>
-                <Table.Summary.Cell>{totalActual.toLocaleString()}đ</Table.Summary.Cell>
-                <Table.Summary.Cell>
+                <Table.Summary.Cell index={0}>Tổng cộng</Table.Summary.Cell>
+                <Table.Summary.Cell index={1}>{totalEstimated.toLocaleString()}đ</Table.Summary.Cell>
+                <Table.Summary.Cell index={2}>{totalActual.toLocaleString()}đ</Table.Summary.Cell>
+                <Table.Summary.Cell index={3}>
                   <span style={{ color: isOverBudget ? '#cf1322' : '#3f8600' }}>
                     {isOverBudget ? '+' : ''}{totalRemaining.toLocaleString()}đ
                   </span>
                 </Table.Summary.Cell>
-                <Table.Summary.Cell>{spendingPercentage}%</Table.Summary.Cell>
-                <Table.Summary.Cell />
+                <Table.Summary.Cell index={4}>{spendingPercentage}%</Table.Summary.Cell>
+                <Table.Summary.Cell index={5} />
               </Table.Summary.Row>
             )}
           />
@@ -472,7 +476,7 @@ export default function BudgetManagement() {
               style={{ width: '100%' }}
               min={0}
               formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-              parser={(value) => parseInt(value?.replace(/,/g, '') || '0', 10)}
+              parser={(value) => parseInt(value?.replace(/,/g, '') || '0', 10) as any}
             />
           </Form.Item>
 
@@ -486,7 +490,7 @@ export default function BudgetManagement() {
               style={{ width: '100%' }}
               min={0}
               formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-              parser={(value) => parseInt(value?.replace(/,/g, '') || '0', 10)}
+              parser={(value) => parseInt(value?.replace(/,/g, '') || '0', 10) as any}
             />
           </Form.Item>
 

@@ -2,7 +2,13 @@
 import { message, notification } from 'antd';
 import axios from 'axios';
 // import { history } from 'umi';
-import data from './data';
+import { API_BASE_URL } from './data';
+
+const data = {
+  error: {
+    // Add error mappings as needed
+  },
+};
 
 // function routeLogin(errorCode: string) {
 //   // notification.warning({

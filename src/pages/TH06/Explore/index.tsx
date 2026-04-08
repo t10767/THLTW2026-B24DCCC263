@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Card,
   Row,
@@ -14,25 +14,20 @@ import {
   Descriptions,
   Typography,
   Grid,
-  Segmented,
 } from 'antd';
 import { SearchOutlined, ExportOutlined } from '@ant-design/icons';
 import type { Destination, DestinationType } from '@/models/travelplan';
 import { defaultDestinations } from '@/models/travelplan';
-import { getData, setData } from '@/utils/storage';
+import { getData } from '@/utils/storage';
 
 const { Title, Paragraph, Text } = Typography;
 const { useBreakpoint } = Grid;
 
-interface DestinationWithReview extends Destination {
-  priceLevel?: number;
-  distanceFromHN?: number;
-}
 
 export default function ExploreDestinations() {
   const screens = useBreakpoint();
-  const [destinations, setDestinations] = useState<Destination[]>(() => {
-    const stored = getData<Destination[]>('destinations');
+  const [destinations] = useState<Destination[]>(() => {
+    const stored = getData('destinations') as Destination[];
     return stored && stored.length > 0 ? stored : defaultDestinations;
   });
 
@@ -114,13 +109,12 @@ export default function ExploreDestinations() {
     return labels[type];
   };
 
-  const colSpan = screens.xs ? 24 : screens.sm ? 12 : screens.md ? 8 : 6;
 
   return (
     <div style={{ padding: screens.xs ? '12px' : '24px', background: '#f5f5f5', minHeight: '100vh' }}>
       {/* Header */}
       <Title level={2} style={{ marginBottom: '24px' }}>
-        🌍 Khám Phá Điểm Đến
+         Khám Phá Điểm Đến
       </Title>
 
       {/* Filters */}
@@ -133,7 +127,7 @@ export default function ExploreDestinations() {
         <Space direction="vertical" style={{ width: '100%' }} size="large">
           {/* Search */}
           <Input
-            placeholder="🔍 Tìm kiếm điểm đến, vị trí..."
+            placeholder=" Tìm kiếm điểm đến, vị trí..."
             prefix={<SearchOutlined />}
             size="large"
             value={searchText}
@@ -208,7 +202,7 @@ export default function ExploreDestinations() {
       {/* Destinations Grid */}
       {filteredAndSortedDestinations.length === 0 ? (
         <Result
-          status="empty"
+          status="404"
           title="Không tìm thấy điểm đến"
           subTitle="Vui lòng thử lại với bộ lọc khác"
           style={{ marginTop: '48px' }}
@@ -263,7 +257,7 @@ export default function ExploreDestinations() {
                     {destination.name}
                   </Title>
                   <Text type="secondary" style={{ fontSize: '12px', marginBottom: '8px' }}>
-                    📍 {destination.location}
+                     {destination.location}
                   </Text>
 
                   <div style={{ margin: '8px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -279,9 +273,9 @@ export default function ExploreDestinations() {
                   </Paragraph>
 
                   <div style={{ fontSize: '12px', margin: '8px 0', padding: '8px', background: '#fafafa', borderRadius: '4px' }}>
-                    <div>🍽️ Ăn uống: {destination.costs.food.toLocaleString()}đ</div>
-                    <div>🏨 Lưu trú: {destination.costs.accommodation.toLocaleString()}đ/đêm</div>
-                    <div>🚗 Di chuyển: {destination.costs.transport.toLocaleString()}đ</div>
+                    <div> Ăn uống: {destination.costs.food.toLocaleString()}đ</div>
+                    <div> Lưu trú: {destination.costs.accommodation.toLocaleString()}đ/đêm</div>
+                    <div> Di chuyển: {destination.costs.transport.toLocaleString()}đ</div>
                   </div>
 
                   <div
@@ -360,12 +354,12 @@ export default function ExploreDestinations() {
             </Descriptions>
 
             <div>
-              <Title level={5}>📝 Mô tả</Title>
+              <Title level={5}> Mô tả</Title>
               <Paragraph>{selectedDestination.description}</Paragraph>
             </div>
 
             <div>
-              <Title level={5}>💰 Chi phí ước tính</Title>
+              <Title level={5}> Chi phí ước tính</Title>
               <ul>
                 <li>Ăn uống: {selectedDestination.costs.food.toLocaleString()}đ</li>
                 <li>Lưu trú: {selectedDestination.costs.accommodation.toLocaleString()}đ/đêm</li>
@@ -374,7 +368,7 @@ export default function ExploreDestinations() {
             </div>
 
             <div>
-              <Title level={5}>🎯 Điểm tham quan</Title>
+              <Title level={5}> Điểm tham quan</Title>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {selectedDestination.attractions.map((attr) => (
                   <Tag key={attr} color="cyan">

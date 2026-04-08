@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Card,
   Row,
@@ -7,7 +7,6 @@ import {
   Input,
   Select,
   DatePicker,
-  Table,
   Space,
   Modal,
   Form,
@@ -18,7 +17,6 @@ import {
   Popconfirm,
   message,
   Grid,
-  Drawer,
   Timeline,
   Divider,
   Typography,
@@ -27,8 +25,6 @@ import {
 import {
   PlusOutlined,
   DeleteOutlined,
-  ArrowUpOutlined,
-  ArrowDownOutlined,
   PrinterOutlined,
   SaveOutlined,
 } from '@ant-design/icons';
@@ -40,7 +36,7 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 
 dayjs.extend(customParseFormat);
 
-const { Title, Text, Paragraph } = Typography;
+const { Text } = Typography;
 const { useBreakpoint } = Grid;
 
 export default function TravelPlanPage() {
@@ -48,17 +44,17 @@ export default function TravelPlanPage() {
   const searchParams = new URLSearchParams(window.location.search);
   const destinationIdFromUrl = searchParams.get('destinationId');
 
-  const [destinations, setDestinations] = useState<Destination[]>(() => {
-    const stored = getData<Destination[]>('destinations');
+  const [destinations] = useState<Destination[]>(() => {
+    const stored = getData('destinations') as Destination[] | null;
     return stored && stored.length > 0 ? stored : defaultDestinations;
   });
 
   const [plans, setPlans] = useState<TravelPlan[]>(() => {
-    return getData<TravelPlan[]>('travel_plans') || [];
+    return (getData('travel_plans') as TravelPlan[] | null) || [];
   });
 
   const [currentPlan, setCurrentPlan] = useState<TravelPlan | null>(() => {
-    const stored = getData<TravelPlan>('current_plan');
+    const stored = getData('current_plan') as TravelPlan | null;
     if (stored) return stored;
     if (destinationIdFromUrl) {
       return {
@@ -77,14 +73,8 @@ export default function TravelPlanPage() {
 
   const [showPlanForm, setShowPlanForm] = useState(false);
   const [showAddItem, setShowAddItem] = useState(false);
-  const [selectedDestination, setSelectedDestination] = useState<string | null>(
-    destinationIdFromUrl,
-  );
   const [form] = Form.useForm();
   const [itemForm] = Form.useForm();
-  const [editingItemId, setEditingItemId] = useState<string | null>(null);
-  const [drawerVisible, setDrawerVisible] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<TravelPlan | null>(null);
 
   // Save current plan
   useEffect(() => {
@@ -98,25 +88,7 @@ export default function TravelPlanPage() {
     setData('travel_plans', plans);
   }, [plans]);
 
-  const getDestinationName = (id: string) => {
-    return destinations.find((d) => d.id === id)?.name || 'Unknown';
-  };
 
-  const calculateTravelTime = (from: Destination, to: Destination): number => {
-    // Simple calculation: based on distance
-    const distances: Record<string, Record<string, number>> = {
-      '1': { '2': 8, '3': 24, '4': 36, '5': 48, '6': 20, '7': 12, '8': 32 },
-      '2': { '1': 8, '3': 20, '4': 18, '5': 30, '6': 10, '7': 6, '8': 25 },
-      '3': { '1': 24, '2': 20, '4': 12, '5': 20, '6': 16, '7': 18, '8': 4 },
-      '4': { '1': 36, '2': 18, '3': 12, '5': 8, '6': 4, '7': 10, '8': 16 },
-      '5': { '1': 48, '2': 30, '3': 20, '4': 8, '6': 12, '7': 20, '8': 24 },
-      '6': { '1': 20, '2': 10, '3': 16, '4': 4, '5': 12, '7': 6, '8': 14 },
-      '7': { '1': 12, '2': 6, '3': 18, '4': 10, '5': 20, '6': 6, '8': 20 },
-      '8': { '1': 32, '2': 25, '3': 4, '4': 16, '5': 24, '6': 14, '7': 20 },
-    };
-
-    return distances[from.id]?.[to.id] || 8;
-  };
 
   const handleCreatePlan = (values: any) => {
     const newPlan: TravelPlan = {
@@ -181,7 +153,7 @@ export default function TravelPlanPage() {
   };
 
   const calculateBudget = useMemo(() => {
-    if (!currentPlan || !currentPlan.items.length) return 0;
+    if (!currentPlan?.items?.length) return 0;
 
     let total = 0;
     currentPlan.items.forEach((item) => {
@@ -350,25 +322,23 @@ export default function TravelPlanPage() {
               </Button>
             }
           >
-            {currentPlan.items.length === 0 ? (
+            {currentPlan?.items?.length === 0 ? (
               <Empty
                 description="Chưa có điểm đến"
                 style={{ marginTop: '24px', marginBottom: '24px' }}
               />
             ) : (
-              <Timeline
-                items={currentPlan.items.map((item) => {
+              <Timeline>
+                {currentPlan?.items?.map((item) => {
                   const dest = destinations.find((d) => d.id === item.destinationId);
-                  const dayNum = currentPlan.items.findIndex((i) => i.id === item.id) + 1;
-                  return {
-                    children: (
+                  return (
+                    <Timeline.Item key={item.id}>
                       <Card
                         size="small"
                         style={{ marginBottom: '12px' }}
                         extra={
                           <Popconfirm
                             title="Xóa điểm đến?"
-                            description="Bạn có chắc chắn muốn xóa điểm đến này khỏi lịch trình không?"
                             onConfirm={() => handleRemoveItem(item.id)}
                             okText="Xóa"
                             cancelText="Hủy"
@@ -380,7 +350,7 @@ export default function TravelPlanPage() {
                         <Row gutter={[12, 12]}>
                           <Col xs={24} sm={8}>
                             <div>
-                              <Text strong>📍 {dest?.name}</Text>
+                              <Text strong> {dest?.name}</Text>
                               <div style={{ marginTop: '4px', fontSize: '12px' }}>
                                 <Text type="secondary">{dest?.location}</Text>
                               </div>
@@ -388,12 +358,12 @@ export default function TravelPlanPage() {
                           </Col>
                           <Col xs={24} sm={8}>
                             <div>
-                              <Text strong>⏱️ Thời lượng: {item.duration} ngày</Text>
+                              <Text strong> Thời lượng: {item.duration} ngày</Text>
                             </div>
                           </Col>
                           <Col xs={24} sm={8}>
                             <div>
-                              <Text strong>💰 Chi phí: {(dest ? dest.costs.food + dest.costs.accommodation : 0).toLocaleString()}đ</Text>
+                              <Text strong> Chi phí: {(dest ? dest.costs.food + dest.costs.accommodation : 0).toLocaleString()}đ</Text>
                             </div>
                           </Col>
                         </Row>
@@ -401,7 +371,7 @@ export default function TravelPlanPage() {
                           <>
                             <Divider style={{ margin: '8px 0' }} />
                             <Text type="secondary" style={{ fontSize: '12px' }}>
-                              📝 {item.notes}
+                               {item.notes}
                             </Text>
                           </>
                         )}
@@ -410,18 +380,18 @@ export default function TravelPlanPage() {
                             <Divider style={{ margin: '8px 0' }} />
                             <div>
                               {item.activities.map((act) => (
-                                <Tag key={act} size="small" color="blue">
-                                  {act}
-                                </Tag>
-                              ))}
+                                  <Tag key={act} color="blue">
+                                    {act}
+                                  </Tag>
+                                ))}
                             </div>
                           </>
                         )}
                       </Card>
-                    ),
-                  };
+                    </Timeline.Item>
+                  );
                 })}
-              />
+              </Timeline>
             )}
           </Card>
         </Col>
@@ -464,17 +434,17 @@ export default function TravelPlanPage() {
             </Card>
 
             {/* Quick Stats */}
-            <Card title="📊 Thống kê nhanh" size="small">
+            <Card title=" Thống kê nhanh" size="small">
               <Space direction="vertical" style={{ width: '100%', fontSize: '14px' }}>
                 <div>
                   <Text>Số điểm đến:</Text>
-                  <b style={{ float: 'right' }}>{currentPlan.items.length}</b>
+                  <b style={{ float: 'right' }}>{currentPlan?.items?.length || 0}</b>
                 </div>
                 <Divider style={{ margin: '8px 0' }} />
                 <div>
                   <Text>Ngân sách:</Text>
                   <b style={{ float: 'right' }}>
-                    {currentPlan.budget.toLocaleString()}đ
+                    {currentPlan?.budget?.toLocaleString()}đ
                   </b>
                 </div>
                 <div>
@@ -494,7 +464,7 @@ export default function TravelPlanPage() {
 
             {/* Saved Plans */}
             {plans.length > 0 && (
-              <Card title="💾 Các kế hoạch đã lưu" size="small">
+              <Card title=" Các kế hoạch đã lưu" size="small">
                 <Space direction="vertical" style={{ width: '100%' }}>
                   {plans.map((p) => (
                     <div
