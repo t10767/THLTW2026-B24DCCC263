@@ -48,6 +48,37 @@ export default [
     component: '@/pages/TH05/ClubManagement/index',
   },
   {
+    path: '/th06',
+    name: 'Lập kế hoạch du lịch',
+    icon: 'environment',
+    routes: [
+      {
+        path: '/th06',
+        redirect: '/th06/explore',
+      },
+      {
+        path: '/th06/explore',
+        name: 'Khám phá điểm đến',
+        component: '@/pages/TH06/Explore/index',
+      },
+      {
+        path: '/th06/plan',
+        name: 'Tạo lịch trình',
+        component: '@/pages/TH06/Plan/index',
+      },
+      {
+        path: '/th06/budget',
+        name: 'Quản lý ngân sách',
+        component: '@/pages/TH06/Budget/index',
+      },
+      {
+        path: '/th06/admin',
+        name: 'Quản trị',
+        component: '@/pages/TH06/Admin/index',
+      },
+    ],
+  },
+  {
     path: '/diploma-management',
     name: 'Quản lý văn bằng',
     icon: 'fileText',
