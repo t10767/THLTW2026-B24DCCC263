@@ -15,4 +15,8 @@ export const initialProducts: Product[] = [
   { id: 6, name: 'AirPods Pro 2', category: 'Phụ kiện', price: 6000000, quantity: 0 },
   { id: 7, name: 'Samsung Galaxy Tab S9', category: 'Máy tính bảng', price: 15000000, quantity: 7 },
   { id: 8, name: 'Logitech MX Master 3', category: 'Phụ kiện', price: 2500000, quantity: 25 },
+  { id: 9, name: 'Sony WH-1000XM5', category: 'Phụ kiện', price: 9000000, quantity: 18 },
+  { id: 10, name: 'Dell UltraSharp U2723QE', category: 'Màn hình', price: 18000000, quantity: 10 },
+  { id: 11, name: 'Canon EOS R6', category: 'Máy ảnh', price: 65000000, quantity: 4 },
+  { id: 12, name: 'Microsoft Surface Pro 9', category: 'Laptop', price: 32000000, quantity: 9 },
 ];

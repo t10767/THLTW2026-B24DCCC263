@@ -8,7 +8,7 @@ export default function useOrderModel(products: Product[], setProducts: (p: Prod
 
   useEffect(() => {
     const data = loadData<Order[]>('orders');
-    setOrders(data || initialOrders);
+    setOrders(data && data.length > 0 ? data : initialOrders);
   }, []);
 
   useEffect(() => {
@@ -16,7 +16,14 @@ export default function useOrderModel(products: Product[], setProducts: (p: Prod
   }, [orders]);
 
   const addOrder = (order: Order) => {
+    if (orders.some(o => o.id === order.id)) {
+      throw new Error('Mã đơn hàng đã tồn tại');
+    }
     setOrders(prev => [...prev, order]);
+  };
+
+  const updateOrder = (order: Order) => {
+    setOrders(prev => prev.map(o => o.id === order.id ? order : o));
   };
 
   const updateOrderStatus = (orderId: string, status: OrderStatus) => {
@@ -33,7 +40,7 @@ export default function useOrderModel(products: Product[], setProducts: (p: Prod
             return p;
           });
           setProducts(newProducts);
-        } else if (prevStatus === 'Hoàn thành' && status === 'Đã hủy') {
+        } else if (prevStatus === 'Hoàn thành' && status === 'Hủy') {
           const newProducts = products.map(p => {
             const item = o.products.find(op => op.productId === p.id);
             if (item) return { ...p, quantity: p.quantity + item.quantity };
@@ -47,5 +54,5 @@ export default function useOrderModel(products: Product[], setProducts: (p: Prod
     );
   };
 
-  return { orders, setOrders, addOrder, updateOrderStatus };
+  return { orders, setOrders, addOrder, updateOrder, updateOrderStatus };
 }

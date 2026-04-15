@@ -1,8 +1,10 @@
 export const getData = (key: string) => {
+  const value = localStorage.getItem(key);
+  if (value === null) return null;
   try {
-    return JSON.parse(localStorage.getItem(key) || '[]');
+    return JSON.parse(value);
   } catch {
-    return [];
+    return null;
   }
 };
 

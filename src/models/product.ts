@@ -7,7 +7,7 @@ export default function useProductModel() {
 
   useEffect(() => {
     const data = loadData<Product[]>('products');
-    setProducts(data || initialProducts);
+    setProducts(data && data.length > 0 ? data : initialProducts);
   }, []);
 
   useEffect(() => {

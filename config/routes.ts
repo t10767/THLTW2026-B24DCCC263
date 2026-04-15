@@ -124,4 +124,10 @@ export default [
       },
     ],
   },
+  {
+    path: '/orders',
+    name: 'Quản lý đơn hàng',
+    icon: 'shopping-cart',
+    component: '@/pages/Orders/index',
+  },
 ];
