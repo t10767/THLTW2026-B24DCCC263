@@ -1,0 +1,136 @@
+.blogIndex {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    h1 {
+      margin: 0;
+      color: #333;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+
+      .ant-btn {
+        border-radius: 6px;
+      }
+    }
+  }
+
+  .filters {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 8px;
+
+    .ant-row {
+      align-items: center;
+    }
+
+    .ant-input,
+    .ant-select {
+      border-radius: 6px;
+    }
+
+    .ant-btn {
+      border-radius: 6px;
+      width: 100%;
+    }
+  }
+
+  .ant-card {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .ant-card-cover {
+      img {
+        transition: transform 0.3s ease;
+      }
+    }
+
+    &:hover .ant-card-cover img {
+      transform: scale(1.05);
+    }
+
+    .ant-card-meta {
+      .ant-card-meta-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .ant-card-meta-description {
+        p {
+          margin: 0 0 8px 0;
+          color: #666;
+          line-height: 1.5;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .ant-tag {
+          margin-bottom: 8px;
+        }
+      }
+    }
+  }
+
+  .ant-pagination {
+    .ant-pagination-item,
+    .ant-pagination-prev,
+    .ant-pagination-next {
+      border-radius: 6px;
+    }
+
+    .ant-pagination-item-active {
+      background: #1890ff;
+      border-color: #1890ff;
+
+      a {
+        color: #fff;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+
+      .actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .filters {
+      .ant-col {
+        margin-bottom: 12px;
+      }
+    }
+  }
+}

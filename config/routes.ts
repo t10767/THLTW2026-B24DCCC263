@@ -130,4 +130,41 @@ export default [
     icon: 'shopping-cart',
     component: '@/pages/Orders/index',
   },
+  {
+    path: '/blog',
+    name: 'Blog cá nhân',
+    icon: 'book',
+    routes: [
+      {
+        path: '/blog',
+        redirect: '/blog/index',
+      },
+      {
+        path: '/blog/index',
+        name: 'Trang chủ',
+        component: '@/pages/Blog/index',
+      },
+      {
+        path: '/blog/about',
+        name: 'Giới thiệu',
+        component: '@/pages/Blog/About',
+      },
+      {
+        path: '/blog/manage-posts',
+        name: 'Quản lý bài viết',
+        component: '@/pages/Blog/ManagePosts',
+      },
+      {
+        path: '/blog/manage-tags',
+        name: 'Quản lý thẻ',
+        component: '@/pages/Blog/ManageTags',
+      },
+      {
+        path: '/blog/:id',
+        name: 'Chi tiết bài viết',
+        component: '@/pages/Blog/[id]',
+        hideInMenu: true,
+      },
+    ],
+  },
 ];
