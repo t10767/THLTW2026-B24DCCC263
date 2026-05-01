@@ -1,0 +1,91 @@
+.exerciseLibrary {
+  .headerCard {
+    margin-bottom: 24px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .filterCard {
+    margin-bottom: 24px;
+  }
+
+  .exerciseCard {
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-color: #1890ff;
+    }
+
+    .cardContent {
+      .exerciseName {
+        margin: 0 0 12px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #1890ff;
+      }
+
+      .tags {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .description {
+        color: rgba(0, 0, 0, 0.65);
+        font-size: 13px;
+        margin-bottom: 12px;
+        line-height: 1.5;
+        min-height: 52px;
+      }
+
+      .calories {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f0f0f0;
+
+        .label {
+          color: rgba(0, 0, 0, 0.45);
+          font-size: 12px;
+        }
+      }
+
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  .detailContent {
+    .detailTags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .detailSection {
+      margin-bottom: 24px;
+
+      h4 {
+        margin-bottom: 12px;
+        font-weight: 600;
+        color: rgba(0, 0, 0, 0.85);
+      }
+
+      p {
+        margin: 0;
+        color: rgba(0, 0, 0, 0.65);
+        line-height: 1.6;
+      }
+    }
+  }
+}

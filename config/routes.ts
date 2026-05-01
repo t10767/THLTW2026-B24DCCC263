@@ -167,4 +167,40 @@ export default [
       },
     ],
   },
+  {
+    path: '/th08',
+    name: 'Theo dõi sức khỏe',
+    icon: 'heart',
+    routes: [
+      {
+        path: '/th08',
+        redirect: '/th08/dashboard',
+      },
+      {
+        path: '/th08/dashboard',
+        name: 'Tổng quan',
+        component: '@/pages/TH08/Dashboard/index',
+      },
+      {
+        path: '/th08/workout-log',
+        name: 'Nhật ký tập luyện',
+        component: '@/pages/TH08/WorkoutLog/index',
+      },
+      {
+        path: '/th08/health-metrics',
+        name: 'Chỉ số sức khỏe',
+        component: '@/pages/TH08/HealthMetrics/index',
+      },
+      {
+        path: '/th08/goal-management',
+        name: 'Quản lý mục tiêu',
+        component: '@/pages/TH08/GoalManagement/index',
+      },
+      {
+        path: '/th08/exercise-library',
+        name: 'Thư viện bài tập',
+        component: '@/pages/TH08/ExerciseLibrary/index',
+      },
+    ],
+  },
 ];
