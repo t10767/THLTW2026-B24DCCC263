@@ -1,0 +1,66 @@
+.taskListContainer {
+  padding: 20px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+  }
+
+  .filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    :global(.ant-input),
+    :global(.ant-select),
+    :global(.ant-picker) {
+      &:hover {
+        border-color: #40a9ff;
+      }
+    }
+  }
+
+  .taskTitle {
+    color: #1890ff;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .taskListContainer {
+    padding: 12px;
+
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+
+      h1 {
+        font-size: 20px;
+      }
+    }
+
+    .filters {
+      flex-direction: column;
+
+      :global(.ant-input),
+      :global(.ant-select),
+      :global(.ant-picker) {
+        width: 100% !important;
+      }
+    }
+  }
+}

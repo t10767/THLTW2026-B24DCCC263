@@ -1,0 +1,58 @@
+.th09Container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 12px;
+
+  .mainCard {
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+    :global(.ant-tabs) {
+      .ant-tabs-nav {
+        margin-bottom: 0;
+        background-color: transparent;
+        border-bottom: 2px solid #f0f0f0;
+
+        .ant-tabs-tab {
+          border-radius: 4px 4px 0 0;
+          color: #8c8c8c;
+          font-weight: 500;
+
+          &:hover {
+            color: #1890ff;
+          }
+
+          &.ant-tabs-tab-active {
+            color: #1890ff;
+            border-bottom-color: #1890ff;
+
+            :global(.anticon) {
+              color: #1890ff;
+            }
+          }
+        }
+      }
+
+      .ant-tabs-content {
+        padding: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .th09Container {
+    padding: 8px;
+
+    .mainCard {
+      :global(.ant-tabs-nav) {
+        padding: 0;
+
+        .ant-tabs-tab {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}

@@ -203,4 +203,10 @@ export default [
       },
     ],
   },
+  {
+    path: '/th09',
+    name: 'Quản lý công việc Kanban',
+    icon: 'project',
+    component: '@/pages/TH09/index',
+  },
 ];
